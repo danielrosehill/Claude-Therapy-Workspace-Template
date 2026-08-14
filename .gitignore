@@ -1,0 +1,17 @@
+# Local memory configuration — holds a machine-specific store path.
+memory/config.yaml
+
+# The context store itself never lives inside a workspace.
+context-store/
+personal-context/
+
+# Common accidental drops of unredacted exports
+*.zip
+*.eml.orig
+
+# Editors / OS
+.DS_Store
+*.swp
+.obsidian/workspace.json
+.venv/
+__pycache__/

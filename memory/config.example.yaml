@@ -1,0 +1,29 @@
+# Copy to config.yaml and edit. config.yaml is gitignored on purpose.
+# Canonical schema: https://github.com/danielrosehill/Claude-Personal-Context-Plugin/blob/main/docs/context-contract.md
+
+store:
+  # filesystem | obsidian | git | mcp
+  backend: filesystem
+  # For filesystem/obsidian/git: an absolute path (~ is expanded).
+  # For mcp: the server name as it appears in .mcp.json, and path is ignored.
+  path: ~/.claude-user-data/personal-context
+  server: null
+
+read:
+  # Which slices of the store this workspace may load. Keep this narrow.
+  # Common scopes: general, career, family, relationship, health, money, faith
+  scopes:
+    - general
+  # Entries marked `sensitivity: high` are excluded unless this is true,
+  # or the person raises the material themselves during the session.
+  include_sensitive: false
+  # Hard exclusions, by entry id or path glob, whatever the scopes say.
+  exclude:
+    - []
+
+write:
+  # propose = show candidates, write only what is confirmed (recommended)
+  # off     = this workspace never writes to the store
+  mode: propose
+  # Default sensitivity applied to entries created from this workspace.
+  default_sensitivity: normal
