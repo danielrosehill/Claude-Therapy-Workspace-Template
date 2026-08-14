@@ -41,8 +41,8 @@ new workspace. That is what the **persistent background context layer** is for. 
 outside any one workspace, is written once, and is read by all of them.
 
 ```text
-        ~/.claude-user-data/personal-context/       ← who you are: people, history, patterns
-                    (portable, yours, plain files)
+        <user data root>/personal-context/          ← who you are: people, history, patterns
+             (portable, yours, plain files — never inside ~/.claude)
                               │
          ┌────────────────────┼────────────────────┐
          ▼                    ▼                    ▼

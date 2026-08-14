@@ -50,12 +50,49 @@ done
 echo
 
 # --- 4. Memory config --------------------------------------------------------
+# Resolve where the background context store lives. Never inside ~/.claude: that
+# directory is Claude Code's own state, not the user's content. Adopt an existing
+# plugin data root rather than starting a second one.
+resolve_store() {
+  if [ -n "${PERSONAL_CONTEXT_STORE:-}" ]; then
+    printf '%s\t%s' "$PERSONAL_CONTEXT_STORE" "PERSONAL_CONTEXT_STORE"; return
+  fi
+  if [ -n "${CLAUDE_USER_DATA:-}" ]; then
+    printf '%s\t%s' "$CLAUDE_USER_DATA/personal-context" "CLAUDE_USER_DATA"; return
+  fi
+  for root in "$HOME/.claude-user-data" "${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins"; do
+    if [ -d "$root" ]; then
+      printf '%s\t%s' "$root/personal-context" "adopted existing root"; return
+    fi
+  done
+  printf '%s\t%s' "$HOME/.claude-user-data/personal-context" "default"
+}
+
 if [ ! -f memory/config.yaml ]; then
   cp memory/config.example.yaml memory/config.yaml
-  echo "Created memory/config.yaml (gitignored). Edit it to point at your context store."
-  echo "  Default store path: ~/.claude-user-data/personal-context"
-  echo "  Set read.scopes to the slices this workspace should see."
-  echo "  Build the store with: https://github.com/danielrosehill/Claude-Personal-Context-Plugin"
+  store=$(resolve_store | cut -f1)
+  why=$(resolve_store | cut -f2)
+  case "$store" in
+    "$HOME/.claude"|"$HOME/.claude"/*)
+      echo "Refusing to point the store inside ~/.claude. Edit memory/config.yaml by hand." ;;
+    *)
+      python3 - "$store" <<'PY'
+import sys, pathlib, re
+store = sys.argv[1]
+p = pathlib.Path("memory/config.yaml")
+t = p.read_text(encoding="utf-8")
+t = re.sub(r"(?m)^(  path: ).*$", r"\1" + store, t, count=1)
+p.write_text(t, encoding="utf-8")
+PY
+      ;;
+  esac
+  echo "Created memory/config.yaml (gitignored)."
+  echo "  Store path:   $store  ($why)"
+  echo "  Still to do:  set read.scopes to the slices this workspace should see."
+  if [ ! -d "$store" ]; then
+    echo "  That store does not exist yet. Build it with:"
+    echo "    https://github.com/danielrosehill/Claude-Personal-Context-Plugin"
+  fi
 else
   echo "memory/config.yaml already exists — left alone."
 fi

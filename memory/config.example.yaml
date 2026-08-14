@@ -6,6 +6,11 @@ store:
   backend: filesystem
   # For filesystem/obsidian/git: an absolute path (~ is expanded).
   # For mcp: the server name as it appears in .mcp.json, and path is ignored.
+  #
+  # bootstrap.sh fills this in by probing, in order: $PERSONAL_CONTEXT_STORE,
+  # $CLAUDE_USER_DATA, an existing ~/.claude-user-data or
+  # ${XDG_DATA_HOME:-~/.local/share}/claude-plugins, then the default below.
+  # Never anywhere inside ~/.claude — that is Claude Code's own directory.
   path: ~/.claude-user-data/personal-context
   server: null
 

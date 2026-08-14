@@ -33,13 +33,27 @@ it holds a local path, and the workspace should not carry it between machines.
 ```yaml
 store:
   backend: filesystem
-  path: ~/.claude-user-data/personal-context
+  path: ~/.claude-user-data/personal-context   # or wherever your store actually is
 read:
   scopes: [general, career]        # this workspace's slices
   include_sensitive: false         # 'high' sensitivity entries excluded unless asked in session
 write:
   mode: propose                    # propose | off
 ```
+
+**The path is not fixed, and it is never inside `~/.claude`.** That directory belongs to Claude
+Code — it holds the tool's state, not yours, and a context layer meant to outlive any one tool
+does not live inside it. Where the store *does* live is resolved in this order:
+
+1. `$PERSONAL_CONTEXT_STORE`, if set
+2. `$CLAUDE_USER_DATA`, if set → `<that>/personal-context`
+3. an existing plugin data root already on disk — `~/.claude-user-data`, then
+   `${XDG_DATA_HOME:-~/.local/share}/claude-plugins` — adopted rather than duplicated
+4. otherwise `~/.claude-user-data/personal-context`
+
+`scripts/bootstrap.sh` probes the same list and writes the answer into `config.yaml`. If the
+plugin is installed, `sh scripts/paths.sh --json` in its directory is the reference
+implementation and reports which rule fired.
 
 ## Read path
 
