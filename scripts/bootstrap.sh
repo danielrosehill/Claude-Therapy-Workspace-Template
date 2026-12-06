@@ -91,7 +91,7 @@ PY
   echo "  Still to do:  set read.scopes to the slices this workspace should see."
   if [ ! -d "$store" ]; then
     echo "  That store does not exist yet. Build it with:"
-    echo "    https://github.com/danielrosehill/Claude-Personal-Context-Plugin"
+    echo "    https://github.com/danielrosehill/Context-Mgmt"
   fi
 else
   echo "memory/config.yaml already exists — left alone."

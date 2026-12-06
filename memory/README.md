@@ -19,7 +19,7 @@ So that material lives once, outside any workspace, in a store you own.
    Inferences stay marked as inferences.
 
 The canonical specification is the **Portable Context Contract**:
-<https://github.com/danielrosehill/Claude-Personal-Context-Plugin/blob/main/docs/context-contract.md>
+<https://github.com/danielrosehill/Context-Mgmt/blob/main/docs/personal-context/context-contract.md>
 
 This file is the short version, kept here so the workspace still works cold, with no plugin
 installed and no network.
@@ -52,12 +52,12 @@ does not live inside it. Where the store *does* live is resolved in this order:
 4. otherwise `~/.claude-user-data/personal-context`
 
 `scripts/bootstrap.sh` probes the same list and writes the answer into `config.yaml`. If the
-plugin is installed, `sh scripts/paths.sh --json` in its directory is the reference
+plugin is installed, `sh scripts/personal-context-paths.sh --json` in its directory is the reference
 implementation and reports which rule fired.
 
 ## Read path
 
-**If the `personal-context` plugin is installed:** run `/personal-context:brief` with this
+**If the `context-mgmt` plugin is installed:** run `/context-mgmt:personal-brief` with this
 workspace's scopes. It assembles a scoped briefing and nothing more.
 
 **If it is not:** read the store directly.

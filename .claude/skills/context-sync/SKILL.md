@@ -6,9 +6,9 @@ description: Propose writes back to the persistent background context layer — 
 # context-sync
 
 The write path to the background context store. Read `memory/README.md` first; the canonical
-schema is the [Portable Context Contract](https://github.com/danielrosehill/Claude-Personal-Context-Plugin/blob/main/docs/context-contract.md).
+schema is the [Portable Context Contract](https://github.com/danielrosehill/Context-Mgmt/blob/main/docs/personal-context/context-contract.md).
 
-**If the `personal-context` plugin is installed**, hand off: run `/personal-context:remember`
+**If the `context-mgmt` plugin is installed**, hand off: run `/context-mgmt:personal-remember`
 with the candidates below and let it handle schema, ids and indexing. Everything after this line
 is the fallback for when it isn't.
 

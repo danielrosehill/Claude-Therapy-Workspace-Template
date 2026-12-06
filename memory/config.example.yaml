@@ -1,5 +1,5 @@
 # Copy to config.yaml and edit. config.yaml is gitignored on purpose.
-# Canonical schema: https://github.com/danielrosehill/Claude-Personal-Context-Plugin/blob/main/docs/context-contract.md
+# Canonical schema: https://github.com/danielrosehill/Context-Mgmt/blob/main/docs/personal-context/context-contract.md
 
 store:
   # filesystem | obsidian | git | mcp

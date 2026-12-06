@@ -6,7 +6,7 @@ career situation, one relationship, a bereavement, a decision you keep circling.
 One workspace, one issue. Open a new one for the next thing.
 
 [![Use this template](https://img.shields.io/badge/Use-this%20template-green?style=flat&logo=github)](https://github.com/danielrosehill/Claude-Therapy-Workspace-Template/generate)
-[![Personal context plugin](https://img.shields.io/badge/Context%20layer-personal--context-blue?style=flat&logo=github)](https://github.com/danielrosehill/Claude-Personal-Context-Plugin)
+[![Context-Mgmt plugin](https://img.shields.io/badge/Context%20layer-context--mgmt-blue?style=flat&logo=github)](https://github.com/danielrosehill/Context-Mgmt)
 [![Index](https://img.shields.io/badge/Index-Mental%20Health%20Templates-purple?style=flat&logo=github)](https://github.com/danielrosehill/Claude-Mental-Health-Templates-Index)
 
 ---
@@ -51,7 +51,7 @@ outside any one workspace, is written once, and is read by all of them.
 ```
 
 The context layer is built and maintained by a separate plugin —
-[Claude-Personal-Context-Plugin](https://github.com/danielrosehill/Claude-Personal-Context-Plugin) —
+[Context-Mgmt](https://github.com/danielrosehill/Context-Mgmt) (plugin `context-mgmt`) —
 which runs the intake interview, ingests material you already have, and finds the gaps. This
 workspace reads from it and proposes writes back to it. See [`memory/README.md`](memory/README.md).
 
@@ -113,7 +113,7 @@ docs/             design notes, scope and limits, the framings the skills lean o
 
 | Repo | Role |
 | --- | --- |
-| [Claude-Personal-Context-Plugin](https://github.com/danielrosehill/Claude-Personal-Context-Plugin) | Builds and maintains the background context layer this workspace reads |
+| [Context-Mgmt](https://github.com/danielrosehill/Context-Mgmt) (plugin `context-mgmt`) | Builds and maintains the background context layer this workspace reads |
 | [Therapy-Tracking-Plugin](https://github.com/danielrosehill/Therapy-Tracking-Plugin) | The administrative layer — pre/post-session notes, goals, voice-memo structuring, across an ongoing course of therapy |
 | [Claude-Personal-Planning-Plugin](https://github.com/danielrosehill/Claude-Personal-Planning-Plugin) | General personal-planning workspaces, including diary and health variants |
 | [Claude-Mental-Health-Templates-Index](https://github.com/danielrosehill/Claude-Mental-Health-Templates-Index) | Index of all of the above |
